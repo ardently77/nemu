@@ -19,9 +19,15 @@
 // this is not consistent with uint8_t
 // but it is ok since we do not access the array directly
 static const uint32_t img [] = {
-  0x00000297,  // auipc t0,0
-  0x00028823,  // sb  zero,16(t0)
-  0x0102c503,  // lbu a0,16(t0)
+  0x00100093,  //addi x1, x0, 1
+  0x00200113,  //addi x2, x0, 2
+  0x002081b3,  //add x3, x1, x2
+  0x40110233,  //sub x4, x2, x1
+  0x0020f2b3,  //and x5, x1, x2
+  0x0020e333,  //or x6, x1, x2
+  0x800002b7,  //lui x5, 0x80000000
+  0x0012a023,  //sw x1, 0(t0)	  
+  0x0002a383,  //lw x7, 0(t0)   	      	      	       	       	       
   0x00100073,  // ebreak (used as nemu_trap)
   0xdeadbeef,  // some data
 };
